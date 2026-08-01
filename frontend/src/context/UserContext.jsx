@@ -4,7 +4,7 @@ import axios from "axios";
 import { userDataContext } from "./userDataContext";
 
 function UserContext({ children }) {
-  const serverUrl = "http://localhost:5001";
+  const serverUrl = import.meta.env.VITE_API_URL || "http://localhost:5001";
 
   const [userData, setUserData] = React.useState(null);
   const [frontendImage, setFrontendImage] = React.useState(null);
@@ -30,6 +30,14 @@ function UserContext({ children }) {
     try {
 
       const result = await axios.post(`${serverUrl}/api/user/ask`, { command }, { withCredentials: true });
+      setUserData((prev) => {
+        if (!prev) return prev;
+
+        return {
+          ...prev,
+          history: [...(prev.history || []), command],
+        };
+      });
 
       return result.data;
     } catch (error) {

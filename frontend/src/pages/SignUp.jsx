@@ -1,5 +1,5 @@
 import React from 'react';
-import bg from "../assets/authBg.jpeg";
+import bg from "../assets/authbg.jpeg";
 import { IoMdEye } from "react-icons/io";
 import { IoIosEyeOff } from "react-icons/io";
 import { useNavigate } from 'react-router-dom';
@@ -46,63 +46,59 @@ function SignUp() {
   
   return (
     <div 
-      className='w-full h-[100vh] bg-cover flex justify-center items-center ' 
+      className='w-full min-h-screen bg-cover bg-center flex justify-center items-center px-4 py-6' 
       style={{ backgroundImage: `url(${bg})` }}
     >
-      <form className='w-[90%] h-[600px] max-w-[500px] bg-[#00000094] backdrop-blur shadow-lg shadow-black flex flex-col items-center justify-center gap-[20px] px-[20px] '
+      <form className='w-full max-w-[500px] bg-[#00000094] backdrop-blur shadow-lg shadow-black flex flex-col items-center justify-center gap-5 px-4 py-8 sm:px-6 sm:py-10 rounded-2xl min-h-[560px]'
       onSubmit={handleSignup}>
-        
-        <h1 className='text-[30px] font-semibold mb-[100px]' style={{color: 'white'}}>
-          Register to <span style={{color: 'steelblue'}}>Virtual Assistant</span>
+        <h1 className='text-[28px] sm:text-[30px] font-semibold text-center mb-8 sm:mb-12 text-white'>
+          Register to <span className='text-white'>Virtual Assistant</span>
         </h1>
 
         <input
           type="text"
           placeholder='Enter your Name'
-          className='w-full h-[60px] outline-none border-2 border-white bg-transparent placeholder-gray-300 px-[10px] py-[10px] rounded-full text-[18px]'
+          className='w-full h-[56px] sm:h-[60px] outline-none border-2 border-white bg-transparent placeholder-gray-300 px-4 py-3 rounded-full text-[16px] sm:text-[18px] text-white'
           required onChange={(e)=>setUsername(e.target.value)}value={username}
-          style={{color: 'white'}}
         />
 
         <input
           type="email"
           placeholder='Email'
-          className='w-full h-[60px] outline-none border-2 border-white bg-transparent placeholder-gray-300 px-[10px] py-[10px] rounded-full text-[18px]'
+          className='w-full h-[56px] sm:h-[60px] outline-none border-2 border-white bg-transparent placeholder-gray-300 px-4 py-3 rounded-full text-[16px] sm:text-[18px] text-white'
           required onChange={(e)=>setEmail(e.target.value)}value={email}
-          style={{color: 'white'}}
         />
-        <input
-          type={showPassword ? "text" : "password"}
-          placeholder='Password'
-          className='w-full h-[60px]  outline-none border-2 border-white bg-transparent placeholder-gray-300 px-[10px] py-[10px] rounded-full text-[18px]'
-          required onChange={(e)=>setPassword(e.target.value)}value={password}
-          style={{color: 'white'}}
-          autoComplete="current-password"
-        />
-       
-        <div className='w-full flex justify-end pr-[50px] -mt-[70px] mb-[40px]'>
-           {!showPassword && <IoMdEye className='text-[22px]  cursor-pointer' style={{color: 'white'}} onClick={()=>setShowPassword(true)} />}
-
+        <div className='relative w-full'>
+          <input
+            type={showPassword ? "text" : "password"}
+            placeholder='Password'
+            className='w-full h-[56px] sm:h-[60px] outline-none border-2 border-white bg-transparent placeholder-gray-300 px-4 pr-14 py-3 rounded-full text-[16px] sm:text-[18px] text-white'
+            required onChange={(e)=>setPassword(e.target.value)}value={password}
+            autoComplete="current-password"
+          />
+          <button
+            type="button"
+            className='absolute right-5 top-1/2 -translate-y-1/2 text-[22px] text-white'
+            onClick={()=>setShowPassword(!showPassword)}
+            aria-label={showPassword ? "Hide password" : "Show password"}
+          >
+            {showPassword ? <IoIosEyeOff /> : <IoMdEye />}
+          </button>
         </div>
-         <div className='w-full flex justify-end pr-[50px] -mt-[60px] mb-[30px]'>
-           {showPassword &&  <IoIosEyeOff  className='text-[22px]  cursor-pointer' style={{color: 'white'}} onClick={()=>setShowPassword(false)} />}
-
-        </div>
-        {err.length>0 && <p  style={{color: 'red'}} className=' text-[16px] mb-[10px]'>
+        {err.length>0 && <p className='text-[15px] sm:text-[16px] text-red-500 text-center'>
           {err}</p>}
 
-        
         <button 
           type='submit' 
-          className='min-w-[150px] h-[60px]  bg-blue-450 rounded-full text-white font-semibold text-[20px] hover:bg-blue-600 transition-colors' disabled={loading}
+          className='min-w-[150px] w-full sm:w-auto px-8 h-[56px] sm:h-[60px] bg-blue-450 rounded-full text-white font-semibold text-[18px] sm:text-[20px] hover:bg-blue-600 transition-colors disabled:opacity-80' disabled={loading}
         >
           {loading ? 'Signing Up...' : ' Sign Up'}
-         
-          
         </button>
-        <p className='text-[18px] cursor-pointer 'onClick={()=>navigate("/signin")} style={{color:'white'}}> Already have an account ? <span className='' style={{color:'steelblue'}}>Sign In</span></p>
-      
-                
+        <p className='text-[16px] sm:text-[18px] cursor-pointer text-white text-center' onClick={()=>navigate("/signin")}>
+          Already have an account ? <span className='text-white'>
+            Sign In
+          </span>
+        </p>
       </form>
     </div>
   );

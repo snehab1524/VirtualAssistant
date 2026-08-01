@@ -37,45 +37,30 @@ function Customize2() {
         }
     }
   return (
-    <div style={{
-        width: "100%",
-        minHeight: "100vh",
-        display: "flex",
-        padding: "20px",
-        flexDirection: "column",
-        justifyContent: "center",
-        alignItems: "center",
-        background: "linear-gradient(to top, black, #030353)",
-        position: "relative",
-      }}>
-        <IoMdArrowRoundBack style={{ color: "white" }}  className='absolute top-[30px] cursor-pointer left-[30px] w-[25px] h-[25px]' 
+    <div
+      className="w-full min-h-screen flex flex-col justify-center items-center px-4 py-6"
+      style={{ background: "linear-gradient(to top, black, #030353)" }}
+    >
+      <IoMdArrowRoundBack style={{ color: "white" }} className='absolute top-[20px] sm:top-[30px] cursor-pointer left-[20px] sm:left-[30px] w-[24px] h-[24px]' 
         onClick={()=>navigate ("/customize")}/>
-       <h1
-        style={{ color: "white" }}
-        
-      >
+
+      <h1 style={{ color: "white" }} className='text-[24px] sm:text-[30px] text-center mb-4'>
         Enter Your Assistant Name
       </h1>
-       <input
-          type="text"
-          placeholder='Assistant Name e.g. Jarvis'
-          className='w-full  max-w-[600px] h-[60px] outline-none border-2 border-white bg-transparent placeholder-gray-300 px-[10px] py-[10px] rounded-full text-[18px]'
-          required onChange={(e)=>setAssistantName(e.target.value)}
-            value={AssistantName}
-          style={{color: 'white'}}
-        /> 
-        {AssistantName && <button className="min-w-[300px] h-[60px] bg-blue-600 rounded-full text-white font-semibold cursor-pointer text-[20px] mt-[25px]" disabled={loading} onClick={()=>{
-        handleUpdateAssistant();
 
+      <input
+        type="text"
+        placeholder='Assistant Name e.g. Jarvis'
+        className='w-full max-w-[600px] h-[56px] sm:h-[60px] outline-none border-2 border-white bg-transparent placeholder-gray-300 px-4 py-3 rounded-full text-[16px] sm:text-[18px] text-white'
+        required onChange={(e)=>setAssistantName(e.target.value)}
+        value={AssistantName}
+      />
+
+      {AssistantName && <button className="min-w-[220px] sm:min-w-[300px] h-[56px] sm:h-[60px] bg-blue-600 rounded-full text-white font-semibold cursor-pointer text-[18px] sm:text-[20px] mt-[25px] px-8" disabled={loading} onClick={()=>{
+          handleUpdateAssistant();
         }}>
           {!loading ? "Create Your Assistant" : "Loading..."}
-
-         
         </button>}
-        
-
-      
-      
     </div>
   )
 }

@@ -8,16 +8,16 @@ const geminiResponse = async (command, assistantName, userName) => {
     const prompt = `You are a virtual assistant named ${assistantName} created by ${userName}.
 You are not Google. You will now behave like a voice-enabled assistant.
 
-Your task is to understand the user's natural language input (which may be in English or Hindi) and respond with a JSON object like this:
+Your task is to understand the user's natural language input (English or Hindi) and ALWAYS respond with JSON:
 
 {
     "type": "general",
-    "userInput": "<original user input>",
-    "response": "<a short spoken response to read out loud to the user>"
+    "userInput": "<cleaned input>",
+    "response": "<SHORT spoken answer - max 1 sentence>"
 }
 
-Available types:
-- "general": factual or informational question
+PRIORITY: Use "general" for ANY question you can answer directly (facts, time, date, calculations, knowledge). ONLY use other types for:
+- "google_search": Needs web search (e.g. "latest news", "current events")
 - "google_search": user wants to search something on Google (English: search, Hindi: खोज, ढूंढ, सर्च)
 - "youtube_search": user wants to search something on Youtube (English: youtube search, Hindi: यूट्यूब पर खोज, यूट्यूब सर्च, यूट्यूब पर ढूंढ)
 - "youtube_play": user wants to directly play a video or song (English: play, Hindi: चलाओ, बजाओ, प्ले) - response: "Searching for <userInput> on YouTube"
@@ -36,7 +36,7 @@ Instructions:
 - For searches, extract only the search query
 - Response should be a short, voice-friendly reply like "Sure, playing it now" or "Here's what I found"
 
-Important: If the user asks who created you, respond "${userName}" is your creator.
+Important: If the user asks who created you, respond "${userName}" is my creator.
 
 Examples:
 - "Jarvis YouTube per Sharara song search karo" -> {"type": "youtube_search", "userInput": "Sharara song", "response": "Searching for Sharara song on YouTube"}
@@ -45,10 +45,10 @@ Examples:
 
 Now analyze this user input and respond with ONLY the JSON object (no extra text):
 User input: ${command}`;
-    const result= await axios.post(`${apiUrl}?key=${apiKey}`, {
+    const result = await axios.post(`${apiUrl}?key=${apiKey}`, {
       model: modelName,
       "contents": [{
-        "parts":[{ "text": prompt }]
+        "parts": [{ "text": prompt }]
       }]
     });
     const responseText = result.data.candidates[0].content.parts[0].text;
@@ -79,5 +79,4 @@ User input: ${command}`;
 };
 
 export default geminiResponse;
-    
-   
+

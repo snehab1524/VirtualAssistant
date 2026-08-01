@@ -27,7 +27,7 @@ export const updateAssistant = async (req, res) => {
         } else {
             assistantImage = imageUrl;
         }
-        const user = await User.findOneAndUpdate({}, {
+        const user = await User.findByIdAndUpdate(req.userId, {
             assistantName: assistantName,
             assistantImage: assistantImage
         }, { new: true, upsert: true }).select('-password');
@@ -44,11 +44,11 @@ export const askToAssistant = async (req, res) => {
     try {
         const {command} = req.body;
         const user=await User.findById(req.userId);
-        user.history.push(command)
-        user.save();
         if (!user) {
             return res.status(404).json({ message: 'User not found' });
         }
+        user.history.push(command);
+        await user.save();
         const userName=user.username || "Unknown";
 
         const assistantName=user.assistantName || "Virtual Assistant";
