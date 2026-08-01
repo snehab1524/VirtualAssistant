@@ -4,7 +4,7 @@ import axios from "axios";
 import { userDataContext } from "./userDataContext";
 
 function UserContext({ children }) {
-  const serverUrl = import.meta.env.VITE_API_URL || "http://localhost:5001";
+  const serverUrl = (import.meta.env.VITE_API_URL || "http://localhost:5001").replace(/\/$/, "");
 
   const [userData, setUserData] = React.useState(null);
   const [frontendImage, setFrontendImage] = React.useState(null);
